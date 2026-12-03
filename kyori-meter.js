@@ -11,7 +11,7 @@
             ]
         },
         kmu: {
-            name: '関西医科大学', total: 500, min: 296, minLabel: '正規合格者最低点',
+            name: '関西医科大学', total: 500, min: 296, minLabel: '正規合格者最低点', titleNote: '・一般枠', cardNote: '（一般枠）',
             firstOnly: false, extra: 0, page: '/universities/kmu', exam: '2027-02-02', examLabel: '2027年2月2日',
             summary: '関西医科大学｜2026年度 一般選抜（前期・一般枠）の正規合格者最低点は296点／500点です。',
             subjects: [
@@ -21,9 +21,9 @@
             ]
         },
         kindai: {
-            name: '近畿大学', total: 400, min: 248, minLabel: '1次合格最低点',
+            name: '近畿大学', total: 400, min: 248, minLabel: '1次合格最低点', titleNote: '・理科は中央値補正後の点数', cardNote: '（中央値補正後）',
             firstOnly: true, extra: 0, page: '/universities/kindai', exam: '2027-01-31', examLabel: '2027年1月31日',
-            summary: '近畿大学｜2026年度 一般入試・前期A日程の1次合格最低点は248点／400点です。この248点は理科の中央値補正後の点数で、素点との単純な比較は目安にとどまります。このメーターでは「1次合格までの距離」を表示します。',
+            summary: '近畿大学｜2026年度 一般入試・前期A日程の1次合格最低点は248点／400点です。この248点は、理科の選択科目を中央値補正法で換算した後の合計点で、自分の素点とそのまま比べる目安にはなりません。このメーターでは「1次合格までの距離」を表示します。',
             subjects: [
                 { key: 'eng', label: '英語', max: 100, color: '#E8862E' },
                 { key: 'math', label: '数学', max: 100, color: '#2A9D8F' },
@@ -33,7 +33,7 @@
         hyo: {
             name: '兵庫医科大学', total: 630, min: 417.5, minLabel: '正規合格者最低点',
             firstOnly: false, extra: 130, page: '/universities/hyo-med', exam: '2027-02-04', examLabel: '2027年2月4日',
-            summary: '兵庫医科大学｜2026年度 一般選抜Aの正規合格者最低点は417.5点／630点です。学科（500点）のほかに、小論文50点と面接・調査書等80点が入ります。',
+            summary: '兵庫医科大学｜2026年度 一般選抜Aの正規合格者最低点は417.5点／630点です。学科（500点）のほかに、小論文50点と個人面接・調査書80点が入ります。',
             subjects: [
                 { key: 'eng', label: '英語', max: 150, color: '#E8862E' },
                 { key: 'math', label: '数学', max: 150, color: '#2A9D8F' },
@@ -87,7 +87,7 @@
                 el('max-' + keys[j]).textContent = '／' + u.subjects[j].max + '点満点';
             }
             el('hyo-extra').style.display = (key === 'hyo') ? '' : 'none';
-            el('res-title').textContent = u.name + '｜' + u.minLabel + ' ' + fmt(u.min) + '点／' + u.total + '点（2026年度）';
+            el('res-title').textContent = u.name + '｜' + u.minLabel + ' ' + fmt(u.min) + '点／' + u.total + '点（2026年度' + (u.titleNote || '') + '）';
             el('res-min-label').textContent = u.firstOnly ? '1次合格最低点（2026年度）' : '合格最低点（2026年度）';
             el('res-gap-label').textContent = u.firstOnly ? '1次最低点までの不足' : '最低点までの不足';
             el('exit-uni').setAttribute('href', u.page);
@@ -223,7 +223,7 @@
                 cmpHtml += '<button type="button" data-cmp="' + order4[c] + '" class="card p-4 text-left w-full hover:shadow-md transition" style="' + (sel ? 'border:2px solid #1D5FA8;background:#EAF2FB;' : '') + '">'
                     + '<p class="font-black text-main-dark text-sm mb-1">' + uu.name + (uu.firstOnly ? '（1次）' : '') + '</p>'
                     + estLine
-                    + '<p class="text-sm">最低点 ' + fmt(uu.min) + '点</p>'
+                    + '<p class="text-sm">最低点 ' + fmt(uu.min) + '点' + (uu.cardNote || '') + '</p>'
                     + '<p class="font-black">' + state + '</p></button>';
             }
             el('res-compare').innerHTML = cmpHtml;
