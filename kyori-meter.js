@@ -13,7 +13,7 @@
         kmu: {
             name: '関西医科大学', total: 500, min: 296, minLabel: '正規合格者最低点',
             firstOnly: false, extra: 0, page: '/universities/kmu', exam: '2027-02-02', examLabel: '2027年2月2日',
-            summary: '関西医科大学｜2026年度 一般選抜・前期の正規合格者最低点は296点／500点です。',
+            summary: '関西医科大学｜2026年度 一般選抜（前期・一般枠）の正規合格者最低点は296点／500点です。',
             subjects: [
                 { key: 'eng', label: '英語', max: 150, color: '#E8862E' },
                 { key: 'math', label: '数学', max: 150, color: '#2A9D8F' },
@@ -23,7 +23,7 @@
         kindai: {
             name: '近畿大学', total: 400, min: 248, minLabel: '1次合格最低点',
             firstOnly: true, extra: 0, page: '/universities/kindai', exam: '2027-01-31', examLabel: '2027年1月31日',
-            summary: '近畿大学｜2026年度 一般入試・前期A日程の1次合格最低点は248点／400点です。このメーターでは「1次合格までの距離」を表示します。',
+            summary: '近畿大学｜2026年度 一般入試・前期A日程の1次合格最低点は248点／400点です。この248点は理科の中央値補正後の点数で、素点との単純な比較は目安にとどまります。このメーターでは「1次合格までの距離」を表示します。',
             subjects: [
                 { key: 'eng', label: '英語', max: 100, color: '#E8862E' },
                 { key: 'math', label: '数学', max: 100, color: '#2A9D8F' },
