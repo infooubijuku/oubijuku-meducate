@@ -135,14 +135,14 @@ var u = UNIS[current];
 var startVal = parseFloat(el('dev-num').value);
 if (isNaN(startVal)) { startVal = 50;}
 if (startVal < 35) startVal = 35;
-if (startVal > 70) startVal = 70;
+if (startVal > 80) startVal = 80;
 var today = new Date(); today.setHours(0, 0, 0, 0);
 var r = compute({ uni: current, gradeOffset: gradeOffset, start: startVal, rest: rest, reserve: reserve, today: today, ronin: planRonin});
 el('grade-note').textContent = GRADE_NOTES[gradeOffset] + (planRonin ? ' 浪人まで含めて計算しています（試験は' + dateLabel(r.examDate) + '）。' : '');
 el('uni-summary').textContent = u.name + '｜ゴールは河合塾ボーダー偏差値 ' + fmtDev(u.goal) + '。' + (r.totalDays < 0 ? ('1次試験（' + dateLabel(r.examDate) + '）は終了しました。') : ('1次試験は' + dateLabel(r.examDate) + 'です。'));
 el('res-title').textContent = u.name + '｜ゴール偏差値 ' + fmtDev(u.goal) + 'まで';
-// ゲージ（35〜70の物差し）
-var pos = function(v) { return Math.max(0, Math.min(100, (v - 35) / 35 * 100));};
+// ゲージ（35〜80の物差し）
+var pos = function(v) { return Math.max(0, Math.min(100, (v - 35) / 45 * 100));};
 el('gauge-start').style.left = pos(startVal) + '%';
 el('gauge-goal').style.left = pos(u.goal) + '%';
 el('gauge-start-label').textContent = '今 ' + fmtDev(startVal);
@@ -282,7 +282,7 @@ for (var ri = 0; ri < rbtns.length; ri++) { rbtns[ri].addEventListener('click', 
 var sbtns = document.querySelectorAll('.res-btn');
 for (var si = 0; si < sbtns.length; si++) { sbtns[si].addEventListener('click', function() { reserve = parseInt(this.getAttribute('data-res'), 10) || 0; setGroup('.res-btn', 'data-res', reserve); update();});}
 var num = el('dev-num'), slider = el('dev-slider');
-num.addEventListener('input', function() { var n = parseFloat(num.value); slider.value = isNaN(n)? 50: Math.max(35, Math.min(70, n)); update();});
+num.addEventListener('input', function() { var n = parseFloat(num.value); slider.value = isNaN(n)? 50: Math.max(35, Math.min(80, n)); update();});
 slider.addEventListener('input', function() { num.value = slider.value; update();});
 function copyText(text, doneEl) {
 function done() { doneEl.style.display = '';}

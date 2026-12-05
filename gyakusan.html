@@ -198,9 +198,9 @@
         <div class="card p-5 md:p-6 mb-8 max-w-2xl">
             <div class="flex items-center justify-between gap-2 mb-3">
                 <label for="dev-num" class="font-bold">今の偏差値（河合塾・全統模試）</label>
-                <span class="flex items-center gap-1"><input type="number" id="dev-num" min="35" max="70" step="0.5" value="50" inputmode="decimal" style="width:5.5rem;"></span>
+                <span class="flex items-center gap-1"><input type="number" id="dev-num" min="35" max="80" step="0.5" value="50" inputmode="decimal" style="width:5.5rem;"></span>
             </div>
-            <input type="range" id="dev-slider" min="35" max="70" step="0.5" value="50" aria-label="今の偏差値スライダー">
+            <input type="range" id="dev-slider" min="35" max="80" step="0.5" value="50" aria-label="今の偏差値スライダー">
             <p class="text-sm text-gray-600 mt-2">偏差値は模試の種類（母集団）で変わります。駿台や進研模試の偏差値を入れると、目安がずれます。</p>
         </div>
 
@@ -226,10 +226,10 @@
             <p class="font-black text-main-dark text-lg mb-4" id="res-title">兵庫医科大学｜ゴール偏差値 62.5まで</p>
             <div class="relative mt-8 mb-10 mx-2" id="gauge-box">
                 <div class="w-full rounded-full" style="background:#EAF2FB;height:14px;"></div>
-                <div id="gauge-start" class="absolute -top-1.5 w-6 h-6 rounded-full border-2 border-white shadow" style="background:#E8862E;transform:translateX(-50%);left:43%;"></div>
-                <div id="gauge-goal" class="absolute -top-1.5 w-6 h-6 rounded-full border-2 border-white shadow" style="background:#C0392B;transform:translateX(-50%);left:79%;"></div>
-                <span id="gauge-start-label" class="absolute text-xs font-bold" style="top:1.6rem;transform:translateX(-50%);left:43%;">今 50</span>
-                <span id="gauge-goal-label" class="absolute text-xs font-bold" style="top:1.6rem;transform:translateX(-50%);color:#C0392B;left:79%;">ゴール 62.5</span>
+                <div id="gauge-start" class="absolute -top-1.5 w-6 h-6 rounded-full border-2 border-white shadow" style="background:#E8862E;transform:translateX(-50%);left:33%;"></div>
+                <div id="gauge-goal" class="absolute -top-1.5 w-6 h-6 rounded-full border-2 border-white shadow" style="background:#C0392B;transform:translateX(-50%);left:61%;"></div>
+                <span id="gauge-start-label" class="absolute text-xs font-bold" style="top:1.6rem;transform:translateX(-50%);left:33%;">今 50</span>
+                <span id="gauge-goal-label" class="absolute text-xs font-bold" style="top:1.6rem;transform:translateX(-50%);color:#C0392B;left:61%;">ゴール 62.5</span>
             </div>
             <div id="gs-done" style="display:none;">
                 <p class="text-sm md:text-base mb-5" id="gs-done-text"></p>
@@ -415,7 +415,7 @@
         document.getElementById('menu-close').addEventListener('click', function(){ nav.classList.remove('open'); });
     </script>
 
-    <script src="/gyakusan-meter.js?v=20261127-1"></script>
+    <script src="/gyakusan-meter.js?v=20261205-1"></script>
 
     <!-- GA4 イベントトラッキング -->
     <script>
