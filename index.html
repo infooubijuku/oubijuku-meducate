@@ -243,6 +243,23 @@
         </div>
     </section>
 
+    <!-- 動画で整理する、医学部受験の勉強法（DG001-YTSITE-20261212-01 / M04） -->
+    <section class="max-w-[1080px] mx-auto px-4 pb-9 md:pb-12">
+        <h2 class="section-title font-black text-main-dark leading-snug mb-6">動画で整理する、医学部受験の勉強法</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="card p-6 flex flex-col">
+                <h3 class="font-black text-main-dark text-lg mb-3" style="font-family:'Noto Serif JP',serif;">勉強しているのに、点数につながらない</h3>
+                <p class="text-sm md:text-base mb-6">学習の4段階から、止まっている箇所と見直し方を確認します。</p>
+                <p class="mt-auto"><a href="/articles/soron1" data-content-id="med_yt020_article" data-placement="home_video_section" class="inline-block bg-main text-white font-bold text-center px-6 py-3.5 rounded hover:opacity-90 transition tracking-wider">記事と動画で確認する</a></p>
+            </div>
+            <div class="card p-6 flex flex-col">
+                <h3 class="font-black text-main-dark text-lg mb-3" style="font-family:'Noto Serif JP',serif;">直前期、何から手をつけるか迷っている</h3>
+                <p class="text-sm md:text-base mb-6">4校の試験の並びと、過去問の解き直しを含む直前期の進め方を整理します。</p>
+                <p class="mt-auto"><a href="/articles/ichiji" data-content-id="med_yt019_article" data-placement="home_video_section" class="inline-block bg-main text-white font-bold text-center px-6 py-3.5 rounded hover:opacity-90 transition tracking-wider">記事と動画で確認する</a></p>
+            </div>
+        </div>
+    </section>
+
     <!-- お知らせ -->
     <section class="max-w-[1080px] mx-auto px-4 pt-3 md:pt-6">
         <div class="card p-6">
@@ -565,6 +582,26 @@
             }, { threshold: 0.4 });
             io.observe(bar);
         } else { run(); }
+    })();
+    </script>
+    <!-- A01: content_navigation_click（DG001-YTSITE-20261212-01） -->
+    <script>
+    (function () {
+      if (window.__cncBound) return;
+      window.__cncBound = true;
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[data-content-id][data-placement]') : null;
+        if (!a) return;
+        if (a.getAttribute('data-cnc-sent') === '1') return;
+        a.setAttribute('data-cnc-sent', '1');
+        setTimeout(function () { a.removeAttribute('data-cnc-sent'); }, 1000);
+        if (typeof gtag !== 'function') return;
+        gtag('event', 'content_navigation_click', {
+          content_id: a.getAttribute('data-content-id'),
+          placement: a.getAttribute('data-placement'),
+          page_path: window.location.pathname
+        });
+      });
     })();
     </script>
 </body>
